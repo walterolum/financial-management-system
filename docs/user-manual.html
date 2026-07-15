@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOMAM-MOT AIFMS — User Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#2E7D32;--pl:#4CAF50;--pd:#1B5E20;--t:#263238;--tl:#546E7A;--bg:#fff;--brd:#E0E0E0;--code:#F5F7FA;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;color:var(--t);line-height:1.7;font-size:13px;}
+@media print{body{font-size:10.5pt;}.chapter{page-break-before:always;}.cover{page-break-after:always;}.no-print{display:none!important;}a{color:var(--t);text-decoration:none;}}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,var(--pd),var(--p),var(--pl));color:#fff;text-align:center;padding:60px 40px;}
+.cover .icon{font-size:5rem;margin-bottom:20px;}.cover h1{font-size:2.8rem;font-weight:800;margin-bottom:10px;}.cover .sub{font-size:1.2rem;opacity:.85;margin-bottom:30px;font-weight:300;}.cover .ver{font-size:.9rem;opacity:.6;margin-top:40px;}.cover .ver strong{opacity:1;}
+.toc{max-width:750px;margin:0 auto;padding:60px 40px;}.toc h2{font-size:1.8rem;color:var(--p);margin-bottom:30px;border-bottom:3px solid var(--p);padding-bottom:10px;}.toc ol{padding-left:24px;}.toc li{margin-bottom:8px;font-size:1rem;}.toc a{color:var(--p);text-decoration:none;font-weight:500;}
+.ch{max-width:750px;margin:0 auto;padding:50px 40px;}
+.ch h2{font-size:1.8rem;color:var(--pd);margin-bottom:8px;border-bottom:3px solid var(--p);padding-bottom:10px;}
+.ch h3{font-size:1.2rem;color:var(--p);margin-top:28px;margin-bottom:10px;}
+.ch h4{font-size:1rem;color:var(--t);margin-top:18px;margin-bottom:6px;font-weight:600;}
+.ch p{margin-bottom:10px;color:var(--tl);}.ch strong{color:var(--t);}
+.ch ol,.ch ul{margin-bottom:14px;padding-left:22px;}.ch li{margin-bottom:5px;color:var(--tl);}.ch li strong{color:var(--t);}
+.step{background:var(--code);border-left:4px solid var(--p);padding:14px 18px;margin:14px 0;border-radius:0 8px 8px 0;}.step ol{margin-bottom:0;}.step li{margin-bottom:3px;}
+.tip,.warn,.dng{padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;border-left:4px solid;}
+.tip{background:#E8F5E9;border-color:#4CAF50;}.warn{background:#FFF3E0;border-color:#FF9800;}.dng{background:#FFEBEE;border-color:#F44336;}
+.tip::before{content:"TIP: ";font-weight:700;color:#4CAF50;}.warn::before{content:"WARNING: ";font-weight:700;color:#FF9800;}.dng::before{content:"IMPORTANT: ";font-weight:700;color:#F44336;}
+code{font-family:'Courier New',monospace;background:var(--code);padding:2px 6px;border-radius:4px;font-size:.9em;color:var(--pd);}
+.url{background:var(--code);padding:10px 14px;border-radius:8px;font-family:'Courier New',monospace;font-size:.9em;margin:10px 0;border:1px solid var(--brd);display:block;}
+.scr{background:#F0F4FF;border:1px solid #C5CAE9;border-radius:8px;padding:14px 18px;margin:14px 0;}.scr::before{content:"SCREEN DESCRIPTION: ";font-weight:700;color:#3F51B5;display:block;margin-bottom:6px;font-size:.85rem;}
+.scr .callout{margin:4px 0;padding-left:18px;border-left:2px solid #C5CAE9;font-size:.9rem;color:#37474F;}
+table{width:100%;border-collapse:collapse;margin:14px 0;}table th,table td{padding:8px 12px;border:1px solid var(--brd);text-align:left;}table th{background:var(--p);color:#fff;font-weight:600;font-size:.9rem;}table tr:nth-child(even){background:#F5F7FA;}
+.field-table td:first-child{font-weight:600;white-space:nowrap;width:180px;}
+.footer{text-align:center;padding:40px;color:var(--tl);font-size:.85rem;border-top:2px solid var(--brd);margin-top:40px;}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+<div class="icon">🌿</div>
+<h1>LOMAM-MOT AIFMS</h1>
+<div class="sub">Agro Inputs &amp; Financial Management System</div>
+<p style="font-size:1.05rem;opacity:.8;max-width:480px;">Complete User Manual &amp; Reference Guide</p>
+<div class="ver"><strong>Version 1.0.0</strong><br>LOMAM-MOT General Enterprises<br>July 2026</div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="toc">
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#ch0">Introduction</a></li>
+<li><a href="#ch1">Getting Started</a></li>
+<li><a href="#ch2">The Interface</a></li>
+<li><a href="#ch3">Administrator Guide</a>
+<ol style="list-style-type:lower-alpha;">
+<li><a href="#ch3a">Dashboard</a></li>
+<li><a href="#ch3b">User Management</a></li>
+<li><a href="#ch3c">Product Management</a></li>
+<li><a href="#ch3d">Categories</a></li>
+<li><a href="#ch3e">Inventory Management</a></li>
+<li><a href="#ch3f">Customers</a></li>
+<li><a href="#ch3g">Suppliers</a></li>
+<li><a href="#ch3h">Expenses</a></li>
+<li><a href="#ch3i">Finance</a></li>
+<li><a href="#ch3j">Reports &amp; Performance</a></li>
+<li><a href="#ch3k">Settings</a></li>
+</ol>
+</li>
+<li><a href="#ch4">Sales Attendant Guide</a>
+<ol style="list-style-type:lower-alpha;">
+<li><a href="#ch4a">Logging In</a></li>
+<li><a href="#ch4b">Point of Sale (POS)</a></li>
+<li><a href="#ch4c">Continuous Sales Workflow</a></li>
+<li><a href="#ch4d">My Sales History</a></li>
+<li><a href="#ch4e">Viewing Products</a></li>
+<li><a href="#ch4f">Managing Customers</a></li>
+<li><a href="#ch4g">Logging Out</a></li>
+</ol>
+</li>
+<li><a href="#ch5">Screenshot Guide — Every Page</a></li>
+<li><a href="#ch6">Troubleshooting</a></li>
+<li><a href="#ch7">Frequently Asked Questions</a></li>
+<li><a href="#ch8">Best Practices</a></li>
+</ol>
+</div>
+
+<!-- ============ INTRODUCTION ============ -->
+<div class="ch" id="ch0">
+<h2>Introduction</h2>
+
+<h3>Purpose</h3>
+<p>The <strong>LOMAM-MOT Agro Inputs and Financial Management System (AIFMS)</strong> is a complete business management solution designed for agro-input shops. It handles product catalog management, point-of-sale transactions, inventory tracking, customer and supplier management, expense recording, financial reporting, and sales performance monitoring — all in one system.</p>
+
+<h3>Key Features</h3>
+<ul>
+<li><strong>Point of Sale (POS)</strong> — Fast, continuous sales recording with receipt generation</li>
+<li><strong>Product Catalog</strong> — Manage fertilizers, pesticides, seeds, tools, and more</li>
+<li><strong>Inventory Tracking</strong> — Real-time stock levels, alerts, and movement history</li>
+<li><strong>Customer Management</strong> — Track customers, credit sales, and outstanding balances</li>
+<li><strong>Supplier Management</strong> — Track suppliers and what you owe them</li>
+<li><strong>Expense Tracking</strong> — Record and categorize all business expenses</li>
+<li><strong>Financial Reports</strong> — Profit &amp; Loss, Cash Flow, Income Statements</li>
+<li><strong>Sales Performance</strong> — Monitor individual attendant performance and rankings</li>
+<li><strong>User Management</strong> — Admin and Sales Person roles with access controls</li>
+<li><strong>Backup &amp; Restore</strong> — Database backup and recovery tools</li>
+<li><strong>Dark Mode</strong> — Comfortable viewing in low-light environments</li>
+</ul>
+
+<h3>System Requirements</h3>
+<table>
+<tr><th>Component</th><th>Requirement</th></tr>
+<tr><td>Operating System</td><td>Windows 10/11 (XAMPP)</td></tr>
+<tr><td>Web Server</td><td>Apache (included with XAMPP)</td></tr>
+<tr><td>PHP</td><td>Version 8.2 or higher</td></tr>
+<tr><td>Database</td><td>MySQL 5.7+ or MariaDB 10.3+</td></tr>
+<tr><td>Browser</td><td>Google Chrome, Mozilla Firefox, or Microsoft Edge (latest)</td></tr>
+<tr><td>Screen Resolution</td><td>1024×768 minimum (1920×1080 recommended)</td></tr>
+</table>
+
+<h3>User Roles</h3>
+<table>
+<tr><th>Role</th><th>Description</th><th>Can Access</th></tr>
+<tr><td><strong>Admin</strong></td><td>Full system administrator</td><td>Everything: products, sales, inventory, customers, suppliers, expenses, finance, reports, performance monitoring, user management, settings</td></tr>
+<tr><td><strong>Sales Person</strong></td><td>Shop attendant / POS operator</td><td>Point of Sale, My Sales History, Products (view only), Customers (limited)</td></tr>
+</table>
+
+<div class="dng">Sales Persons cannot access: finances, expenses, reports, settings, user management, or inventory adjustments. This ensures data security.</div>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<div class="ch" id="ch1">
+<h2>1. Getting Started</h2>
+
+<h3>1.1 Installation</h3>
+<div class="step">
+<ol>
+<li>Ensure XAMPP is installed with Apache and MySQL running</li>
+<li>Place the project at <code>D:\2026 projects\Agro inputs\</code></li>
+<li>Create a junction link: <span class="url">mklink /D "C:\xampp\htdocs\Agro" "D:\2026 projects\Agro inputs"</span></li>
+<li>Open the installer: <span class="url">http://localhost/Agro/install.php</span></li>
+<li>Follow the on-screen steps to create the database</li>
+<li>Once complete, the system is ready to use</li>
+</ol>
+</div>
+
+<h3>1.2 First Login</h3>
+<div class="step">
+<ol>
+<li>Open your browser and go to: <span class="url">http://localhost/Agro/public/</span></li>
+<li>Enter Username: <strong>admin</strong></li>
+<li>Enter Password: <strong>admin123</strong></li>
+<li>Click <strong>"Sign In"</strong></li>
+<li>You will see the Dashboard</li>
+</ol>
+</div>
+
+<div class="warn">Change the default admin password immediately! Go to Profile (click your name in the sidebar) → Edit Profile → Change Password.</div>
+
+<h3>1.3 What You'll See First</h3>
+<p>After login, you see the <strong>Dashboard</strong> — your business overview with sales totals, expense summaries, product counts, customer numbers, a sales chart, and low stock alerts.</p>
+</div>
+
+<!-- ============ THE INTERFACE ============ -->
+<div class="ch" id="ch2">
+<h2>2. The Interface</h2>
+
+<h3>2.1 Sidebar Navigation (Left Panel)</h3>
+<p>The sidebar on the left contains all navigation links organized into sections:</p>
+<table>
+<tr><th>Section</th><th>Menu Items</th><th>Who Sees It</th></tr>
+<tr><td><strong>MAIN</strong></td><td>Dashboard</td><td>Everyone</td></tr>
+<tr><td><strong>SELL</strong></td><td>Point of Sale, Sales History</td><td>Everyone</td></tr>
+<tr><td><strong>CATALOG</strong></td><td>Products, Categories</td><td>Everyone</td></tr>
+<tr><td><strong>PEOPLE</strong></td><td>Customers, Suppliers</td><td>Everyone</td></tr>
+<tr><td><strong>STOCK</strong></td><td>Inventory, Stock Alerts, Stock Movements</td><td>Everyone</td></tr>
+<tr><td><strong>FINANCE</strong></td><td>Expenses, Financial Overview, Debtors, Creditors</td><td>Admin only</td></tr>
+<tr><td><strong>REPORTS</strong></td><td>Sales Report, Inventory Report, Financial Report, Sales Performance</td><td>Admin only</td></tr>
+<tr><td><strong>ADMIN</strong></td><td>Sales Persons, All Users, Notifications, Settings</td><td>Admin only</td></tr>
+</table>
+<p>Click your name at the bottom of the sidebar to go to your <strong>Profile</strong>. Click the logout icon to sign out.</p>
+
+<h3>2.2 Top Navigation Bar</h3>
+<p>Across the top of the main area, you'll find:</p>
+<ul>
+<li><strong>Page Title</strong> — Shows which page you're on</li>
+<li><strong>Dark Mode Toggle</strong> — Moon/Sun icon to switch themes</li>
+<li><strong>Notifications Bell</strong> — Shows unread notification count</li>
+<li><strong>User Dropdown</strong> — Your name and role</li>
+</ul>
+
+<h3>2.3 Flash Messages</h3>
+<p>After performing an action (adding a product, completing a sale, etc.), a green success message or red error message appears at the top of the page. It disappears after a few seconds.</p>
+</div>
+
+<!-- ============ ADMIN GUIDE ============ -->
+<div class="ch" id="ch3">
+<h2>3. Administrator Guide</h2>
+
+<div class="ch" id="ch3a">
+<h3>3.1 Dashboard</h3>
+<p>The Dashboard is your business overview page.</p>
+
+<div class="scr">
+<div class="callout"><strong>① Stat Cards (Top Row)</strong> — Four cards showing: Total Sales (green), Total Expenses (red), Products in Stock (blue), Total Customers (purple). Each shows a large number and label.</div>
+<div class="callout"><strong>② Sales Chart (Middle)</strong> — A bar/line chart showing daily or weekly sales trends. Helps you see busy and slow days.</div>
+<div class="callout"><strong>③ Recent Sales Table</strong> — Last 10 sales with: Date, Receipt #, Customer, Total, Payment Method, Status. Click any row for details.</div>
+<div class="callout"><strong>④ Low Stock Alerts</strong> — Products where stock is at or below the minimum threshold. Shown in orange/red. Click "Inventory" to restock.</div>
+</div>
+</div>
+
+<div class="ch" id="ch3b">
+<h3>3.2 User Management</h3>
+<p>Add and manage Sales Persons who will use the POS.</p>
+
+<h4>Adding a New User</h4>
+<div class="step">
+<ol>
+<li>Click <strong>"Sales Persons"</strong> or <strong>"All Users"</strong> in the sidebar</li>
+<li>Click the <strong>"Add User"</strong> button (green, top-right)</li>
+<li>Fill in the form:</li>
+</ol>
+</div>
+
+<table class="field-table">
+<tr><th>Field</th><th>Required</th><th>Description</th></tr>
+<tr><td>Full Name</td><td>Yes</td><td>Full name of the user, e.g., "John Okello"</td></tr>
+<tr><td>Username</td><td>Yes</td><td>Login username, e.g., "john". Must be unique.</td></tr>
+<tr><td>Employee Number</td><td>No</td><td>Optional ID, e.g., "EMP-001". Appears in performance reports.</td></tr>
+<tr><td>Email</td><td>Yes</td><td>Email address. Must be unique.</td></tr>
+<tr><td>Phone</td><td>No</td><td>Contact phone number</td></tr>
+<tr><td>Password</td><td>Yes</td><td>Minimum 6 characters</td></tr>
+<tr><td>Confirm Password</td><td>Yes</td><td>Must match password</td></tr>
+<tr><td>Role</td><td>Yes</td><td><strong>Admin</strong> (full access) or <strong>Sales Person</strong> (POS only)</td></tr>
+</table>
+
+<div class="step"><ol start="4"><li>Click <strong>"Create User"</strong></li><li>The new user can immediately log in with their username and password</li></ol></div>
+
+<h4>Editing a User</h4>
+<div class="step"><ol><li>Click the <strong>edit icon</strong> (pencil) on the user row</li><li>Update any fields</li><li>Click <strong>"Update User"</strong></li></ol></div>
+
+<h4>Activating / Deactivating Users</h4>
+<div class="step"><ol><li>Click the <strong>deactivate icon</strong> (user-slash) on the user row</li><li>Confirm the action</li><li>Deactivated users cannot log in until reactivated</li></ol></div>
+
+<h4>Resetting Passwords</h4>
+<div class="step"><ol><li>Click the <strong>edit icon</strong> on the user row</li><li>Scroll to "Reset Password" section</li><li>Enter new password and confirm</li><li>Click <strong>"Reset Password"</strong></li></ol></div>
+
+<div class="dng">You cannot deactivate your own account or change your own role. This prevents accidental lockouts.</div>
+</div>
+
+<div class="ch" id="ch3c">
+<h3>3.3 Product Management</h3>
+
+<h4>Adding a Product</h4>
+<div class="step">
+<ol>
+<li>Click <strong>"Products"</strong> in the sidebar</li>
+<li>Click <strong>"Add Product"</strong></li>
+<li>Fill in all fields:</li>
+</ol>
+</div>
+
+<table class="field-table">
+<tr><th>Field</th><th>Required</th><th>Description</th></tr>
+<tr><td>Product Name</td><td>Yes</td><td>e.g., "DAP Fertilizer 5kg"</td></tr>
+<tr><td>Category</td><td>Yes</td><td>Select from dropdown (Fertilizers, Pesticides, Seeds, etc.)</td></tr>
+<tr><td>Unit</td><td>Yes</td><td>piece, kg, litre, bag, pack, etc.</td></tr>
+<tr><td>Buying Price</td><td>Yes</td><td>What YOU pay to acquire the product (cost)</td></tr>
+<tr><td>Selling Price</td><td>Yes</td><td>What the CUSTOMER pays</td></tr>
+<tr><td>Initial Stock</td><td>Yes</td><td>Current quantity on hand</td></tr>
+<tr><td>Minimum Stock</td><td>Yes</td><td>Alert threshold (e.g., 10). System alerts when stock falls below this.</td></tr>
+<tr><td>Supplier</td><td>No</td><td>Link to a supplier (optional)</td></tr>
+<tr><td>Description</td><td>No</td><td>Product details</td></tr>
+</table>
+
+<div class="tip">Always set the buying price accurately. The POS shows profit margins based on buying vs. selling price.</div>
+
+<h4>Editing a Product</h4>
+<div class="step"><ol><li>Click the <strong>edit icon</strong> on the product row</li><li>Update fields</li><li>Click <strong>"Update Product"</strong></li></ol></div>
+
+<h4>Searching Products</h4>
+<p>Use the search bar at the top of the products page to find products by name.</p>
+</div>
+
+<div class="ch" id="ch3d">
+<h3>3.4 Categories</h3>
+<p>Products are organized into categories and subcategories. The system comes pre-loaded with agricultural categories:</p>
+<table>
+<tr><th>Parent</th><th>Subcategories</th></tr>
+<tr><td>Fertilizers</td><td>DAP, UREA, SUPER GREEN, VEGIMAX, EASYGRO</td></tr>
+<tr><td>Pesticides</td><td>Cyperforce, Dudu Cyper, Striker, Rocket, MD FOS</td></tr>
+<tr><td>Herbicides</td><td>Weed Master, Force Up, MD Maize Plus</td></tr>
+<tr><td>Seeds</td><td>Carrot, Kale, Cabbage, Onion, Tomatoes, Spinach, etc.</td></tr>
+<tr><td>Tools</td><td>Gumboots, Pangas, Watering Cans, Sprayers, PIC Bags</td></tr>
+<tr><td>Acaricides</td><td>Dudu Dust, Malathion Dust, Alphos, Green Leaf</td></tr>
+<tr><td>Rodenticides</td><td>Push Out, Fuko Kill</td></tr>
+</table>
+<p>To add a custom category, go to Categories → Add Category → enter name and optional parent category.</p>
+</div>
+
+<div class="ch" id="ch3e">
+<h3>3.5 Inventory Management</h3>
+
+<h4>Adding Stock (Receiving Goods)</h4>
+<div class="step"><ol>
+<li>Click <strong>"Inventory"</strong> → <strong>"Add Stock"</strong></li>
+<li>Select the product</li>
+<li>Enter the quantity received</li>
+<li>Select the supplier (optional)</li>
+<li>Add a reference number or notes</li>
+<li>Click <strong>"Add Stock"</strong></li>
+</ol></div>
+
+<h4>Stock Movements</h4>
+<p>Shows the complete history of all stock changes — additions from suppliers, reductions from sales, and manual adjustments. Each entry shows: date, product, change quantity, type, and who performed it.</p>
+
+<h4>Low Stock Alerts</h4>
+<p>Products with stock at or below the minimum threshold are highlighted. Use this list to plan your next purchase order.</p>
+</div>
+
+<div class="ch" id="ch3f">
+<h3>3.6 Customers</h3>
+
+<h4>Adding a Customer</h4>
+<div class="step"><ol>
+<li>Click <strong>"Customers"</strong> → <strong>"Add Customer"</strong></li>
+<li>Enter: Name, Phone (required), Email, Address</li>
+<li>Click <strong>"Save Customer"</strong></li>
+</ol></div>
+
+<h4>Customer Outstanding Balances (Debtors)</h4>
+<p>When a customer buys on credit, their balance increases. When they pay, it decreases. View all debtors under Finance → Debtors.</p>
+
+<h4>Recording Customer Payments</h4>
+<div class="step"><ol>
+<li>Go to the customer's detail page</li>
+<li>In the Payments section, enter the amount received</li>
+<li>Select payment method (Cash, Mobile Money, Bank)</li>
+<li>Click <strong>"Record Payment"</strong></li>
+</ol></div>
+</div>
+
+<div class="ch" id="ch3g">
+<h3>3.7 Suppliers</h3>
+<p>Add your product suppliers to track what you owe them. Go to Suppliers → Add Supplier → enter name, phone, email, address, and products supplied.</p>
+<p>View supplier credits under Finance → Creditors. Record payments to reduce what you owe.</p>
+</div>
+
+<div class="ch" id="ch3h">
+<h3>3.8 Expenses</h3>
+
+<h4>Adding an Expense</h4>
+<div class="step"><ol>
+<li>Click <strong>"Expenses"</strong> → <strong>"Add Expense"</strong></li>
+<li>Enter: Name, Category, Amount, Date, Payment Method, Description</li>
+<li>Optionally upload a receipt photo</li>
+<li>Click <strong>"Save Expense"</strong></li>
+</ol></div>
+
+<p>Default categories: Rent, Salaries, Transport, Utilities, Internet, Fuel, Equipment, Maintenance, Taxes, Miscellaneous.</p>
+</div>
+
+<div class="ch" id="ch3i">
+<h3>3.9 Finance</h3>
+<ul>
+<li><strong>Financial Overview</strong> — Summary cards with revenue, expenses, profit, debts</li>
+<li><strong>Profit &amp; Loss</strong> — How much money your business made or lost</li>
+<li><strong>Cash Flow</strong> — Money received vs. money spent</li>
+<li><strong>Income Statement</strong> — Revenue minus costs and operating expenses</li>
+<li><strong>Debtors</strong> — Customers who owe you money</li>
+<li><strong>Creditors</strong> — Suppliers you owe money to</li>
+</ul>
+</div>
+
+<div class="ch" id="ch3j">
+<h3>3.10 Reports &amp; Performance</h3>
+
+<h4>Sales Report</h4>
+<p>Daily sales breakdown, trends chart, and top-performing days. Filter by date range.</p>
+
+<h4>Inventory Report</h4>
+<p>Current stock levels across all products, low stock warnings, and inventory value by category.</p>
+
+<h4>Financial Report</h4>
+<p>Revenue, expenses, and profit analysis with charts.</p>
+
+<h4>Sales Performance</h4>
+<div class="step"><ol>
+<li>Click <strong>"Sales Performance"</strong> in the sidebar</li>
+<li>Choose a period: Today, This Week, This Month, This Year</li>
+<li>See <strong>Performance by Attendant</strong> table showing: Transactions, Revenue, Collected, Avg. Sale, Customers</li>
+<li>See <strong>Top Selling Products</strong> ranked by quantity sold</li>
+</ol></div>
+
+<div class="tip">Use this to identify your top-performing sales persons and most popular products.</div>
+</div>
+
+<div class="ch" id="ch3k">
+<h3>3.11 Settings</h3>
+
+<h4>Business Info Tab</h4>
+<p>Configure: Business name, logo, address, phone, email, currency (default UGX), tax rate, low stock threshold, receipt footer. See a live receipt preview that updates as you type.</p>
+
+<h4>System Tab</h4>
+<p>System health checks (PHP, Database, Uploads, Sessions, JSON, GD Library) with green/red indicators. System information table with server details.</p>
+
+<h4>Backup &amp; Restore Tab</h4>
+<div class="step"><ol>
+<li>Click <strong>"Create Backup"</strong> to save a copy of your database</li>
+<li>See all previous backups with file size, date, and creator</li>
+<li>Click the <strong>restore icon</strong> to restore a backup (overwrites current data)</li>
+<li>Click the <strong>trash icon</strong> to delete old backups</li>
+</ol></div>
+<div class="dng">Always create a backup BEFORE restoring an old one!</div>
+
+<h4>Activity Log Tab</h4>
+<p>Chronological list of all actions: who did what and when. Color-coded badges: Green (create), Blue (update), Red (delete), Teal (login).</p>
+</div>
+</div>
+
+<!-- ============ SALES ATTENDANT GUIDE ============ -->
+<div class="ch" id="ch4">
+<h2>4. Sales Attendant Guide</h2>
+
+<div class="ch" id="ch4a">
+<h3>4.1 Logging In</h3>
+<div class="step"><ol>
+<li>Open: <span class="url">http://localhost/Agro/public/</span></li>
+<li>Enter your <strong>username</strong> (given to you by the admin)</li>
+<li>Enter your <strong>password</strong></li>
+<li>Click <strong>"Sign In"</strong></li>
+</ol></div>
+<p>You will see a limited sidebar with only: Dashboard, Point of Sale, Sales History, Products, Categories, Customers, and your Profile.</p>
+
+<div class="warn">After 5 wrong password attempts, your account locks for 15 minutes. Contact your admin if this happens.</div>
+</div>
+
+<div class="ch" id="ch4b">
+<h3>4.2 Point of Sale (POS)</h3>
+<p>This is where you record sales. Click <strong>"Point of Sale"</strong> in the sidebar.</p>
+
+<div class="scr">
+<div class="callout"><strong>① Top Bar (Green)</strong> — Back to Dashboard button, "Point of Sale" title, your name with role badge ("Sales Person"), clock, Today's Sales summary</div>
+<div class="callout"><strong>② Stats Bar</strong> — Live stats: Transactions today, Total sales, Cash sales, Mobile Money sales, Customers served, Best selling product. Updates every 30 seconds.</div>
+<div class="callout"><strong>③ Search Bar</strong> — Type here to search products by name</div>
+<div class="callout"><strong>④ Category Buttons</strong> — Click to filter: All Products, Fertilizers, Pesticides, Seeds, Tools, etc.</div>
+<div class="callout"><strong>⑤ Product Grid (Left)</strong> — Product cards showing: image, name, cost price, selling price, stock quantity, category badge. Click a card to add to cart.</div>
+<div class="callout"><strong>⑥ Cart Panel (Right)</strong> — Shows items added, quantities, profit margin, totals</div>
+<div class="callout"><strong>⑦ Payment Section</strong> — Customer dropdown, payment method buttons, amount paid, balance/change</div>
+<div class="callout"><strong>⑧ "Complete Sale" Button</strong> — Large green button to finish the transaction</div>
+</div>
+
+<h4>Finding Products</h4>
+<div class="step"><ol>
+<li><strong>Search:</strong> Type in the search bar to find products by name</li>
+<li><strong>Category filter:</strong> Click category buttons (Fertilizers, Seeds, etc.)</li>
+<li>Product cards show: Name, Cost, Selling Price, Stock, Category badge</li>
+</ol></div>
+
+<h4>Adding Items to Cart</h4>
+<div class="step"><ol>
+<li>Click any product card to add 1 unit to the cart</li>
+<li>Click the same product again to increase quantity</li>
+<li>Use + and - buttons in the cart to adjust quantities</li>
+<li>Click X to remove an item, or "Clear" to empty the cart</li>
+</ol></div>
+
+<h4>Payment Methods</h4>
+<table>
+<tr><th>Method</th><th>When to Use</th></tr>
+<tr><td><strong>Cash</strong></td><td>Customer pays with cash</td></tr>
+<tr><td><strong>Mobile Money</strong></td><td>MTN MoMo, Airtel Money</td></tr>
+<tr><td><strong>Bank Transfer</strong></td><td>Direct bank payment</td></tr>
+<tr><td><strong>Credit</strong></td><td>Customer pays later (MUST select a customer first)</td></tr>
+</table>
+
+<h4>Completing a Sale</h4>
+<div class="step"><ol>
+<li>Verify items and total in the cart</li>
+<li>Select the payment method</li>
+<li>Enter the amount paid by the customer</li>
+<li>Click <strong>"Complete Sale"</strong></li>
+<li>A receipt summary pops up showing: items, totals, payment info, and <strong>"Served by: [Your Name]"</strong></li>
+<li>Click <strong>"Continue"</strong> or wait 5 seconds</li>
+<li><strong>The system returns you to the POS page automatically</strong> — ready for the next customer!</li>
+</ol></div>
+</div>
+
+<div class="ch" id="ch4c">
+<h3>4.3 Continuous Sales Workflow</h3>
+<p>The POS is designed for speed. After each sale:</p>
+<ol>
+<li>The transaction is saved automatically</li>
+<li>A receipt is generated and displayed</li>
+<li>The cart is cleared</li>
+<li>You stay on the POS page — <strong>no navigation needed</strong></li>
+<li>You remain logged in</li>
+<li>The next customer can be served immediately</li>
+</ol>
+<p>The <strong>stats bar</strong> at the top updates in real-time showing your transactions, total sales, cash vs. mobile money breakdown, customers served, and best-selling product.</p>
+</div>
+
+<div class="ch" id="ch4d">
+<h3>4.4 My Sales History</h3>
+<div class="step"><ol>
+<li>Click <strong>"Sales History"</strong> in the sidebar</li>
+<li>You see only YOUR sales (not other attendants')</li>
+<li>Top cards show: Total Sales Made, Total Revenue Generated</li>
+<li>Use filters: Search by receipt # or customer, filter by date range</li>
+<li>Click the <strong>eye icon</strong> to view receipt details</li>
+<li>Click the <strong>print icon</strong> to reprint a receipt</li>
+</ol></div>
+
+<div class="dng">You cannot edit or delete completed sales. This ensures data integrity.</div>
+</div>
+
+<div class="ch" id="ch4e">
+<h3>4.5 Viewing Products</h3>
+<p>Click "Products" in the sidebar to browse the product catalog. You can search and view product details including prices, stock levels, and categories. You cannot add or edit products (admin only).</p>
+</div>
+
+<div class="ch" id="ch4f">
+<h3>4.6 Managing Customers</h3>
+<p>You can add customers for credit sales. Click "Customers" → "Add Customer" → enter name and phone → save. Select the customer when processing a credit sale.</p>
+</div>
+
+<div class="ch" id="ch4g">
+<h3>4.7 Logging Out</h3>
+<div class="step"><ol>
+<li>Click the <strong>logout icon</strong> at the bottom of the sidebar (next to your name)</li>
+<li>Or click your name → <strong>"Logout"</strong></li>
+<li>Confirm the logout</li>
+</ol></div>
+<div class="warn">Always log out when leaving the computer, even for a short break.</div>
+</div>
+</div>
+
+<!-- ============ SCREENSHOT GUIDE ============ -->
+<div class="ch" id="ch5">
+<h2>5. Screenshot Guide — Every Page</h2>
+<p>Below are detailed descriptions of every screen in the system. Each description tells you exactly what you'll see and how to use it.</p>
+
+<h3>5.1 Login Page</h3>
+<div class="scr">
+<div class="callout"><strong>① Logo Area</strong> — Green leaf icon with "LOMAM-MOT" branding</div>
+<div class="callout"><strong>② Welcome Text</strong> — "Welcome Back" heading and "Sign in to access your LOMAM-MOT AIFMS account"</div>
+<div class="callout"><strong>③ Username/Email Field</strong> — Text input with user icon. Enter your username or email.</div>
+<div class="callout"><strong>④ Password Field</strong> — Password input with lock icon. Enter your password.</div>
+<div class="callout"><strong>⑤ Sign In Button</strong> — Green button "Sign In"</div>
+<div class="callout"><strong>⑥ Error Message</strong> — Red banner at top if login fails. Shows specific reason (wrong password, locked account, deactivated).</div>
+</div>
+
+<h3>5.2 Dashboard</h3>
+<div class="scr">
+<div class="callout"><strong>① Stat Cards</strong> — Four colored cards: Total Sales (green), Total Expenses (red), Products (blue), Customers (purple). Each has an icon, large number, and label.</div>
+<div class="callout"><strong>② Sales Chart</strong> — Bar/line chart showing sales over time. Helps identify trends.</div>
+<div class="callout"><strong>③ Recent Sales Table</strong> — Latest 10 sales with Date, Receipt #, Customer, Total, Payment Method, Status (Paid/Partial/Credit badges).</div>
+<div class="callout"><strong>④ Low Stock Alerts</strong> — Orange/red highlighted products needing restock.</div>
+</div>
+
+<h3>5.3 Product List Page</h3>
+<div class="scr">
+<div class="callout"><strong>① Page Header</strong> — "Products" title with product count</div>
+<div class="callout"><strong>② Search Bar</strong> — Type to search products by name</div>
+<div class="callout"><strong>③ "Add Product" Button</strong> — Green button, top-right</div>
+<div class="callout"><strong>④ Products Table</strong> — Columns: Name, Category, Buying Price, Selling Price, Stock, Unit, Status (Active/Inactive badge), Actions (edit, view, delete icons)</div>
+</div>
+
+<h3>5.4 Add Product Form</h3>
+<div class="scr">
+<div class="callout"><strong>① Product Name</strong> — Text input, required</div>
+<div class="callout"><strong>② Category</strong> — Dropdown with all categories and subcategories</div>
+<div class="callout"><strong>③ Unit</strong> — Dropdown: piece, kg, litre, bag, pack</div>
+<div class="callout"><strong>④ Buying Price</strong> — Number input (what you pay)</div>
+<div class="callout"><strong>⑤ Selling Price</strong> — Number input (what customer pays)</div>
+<div class="callout"><strong>⑥ Initial Stock</strong> — Number input</div>
+<div class="callout"><strong>⑦ Minimum Stock</strong> — Number input (alert threshold)</div>
+<div class="callout"><strong>⑧ Supplier</strong> — Optional dropdown</div>
+<div class="callout"><strong>⑨ Description</strong> — Optional textarea</div>
+<div class="callout"><strong>⑩ Save Button</strong> — Green "Save Product" button</div>
+</div>
+
+<h3>5.5 POS Page (Point of Sale)</h3>
+<div class="scr">
+<div class="callout"><strong>① Green Top Bar</strong> — Back button, title, user name + role badge, clock, Today's Sales count + total</div>
+<div class="callout"><strong>② Stats Bar</strong> — Transactions, Total, Cash, MoMo, Customers, Best Seller (auto-updates)</div>
+<div class="callout"><strong>③ Search + Category Filters</strong> — Search bar and category pill buttons</div>
+<div class="callout"><strong>④ Product Grid</strong> — Cards with image, name, cost, price, stock, category badge. Grayed out if out of stock.</div>
+<div class="callout"><strong>⑤ Cart Panel</strong> — Items list with +/- qty controls, cost/margin display, line totals</div>
+<div class="callout"><strong>⑥ Customer Dropdown</strong> — Select customer or "Walk-in Customer"</div>
+<div class="callout"><strong>⑦ Payment Methods</strong> — Four buttons: Cash, Mobile Money, Bank, Credit</div>
+<div class="callout"><strong>⑧ Amount Paid Input</strong> — Enter amount received</div>
+<div class="callout"><strong>⑨ Balance Display</strong> — Shows change (green) or amount due (red)</div>
+<div class="callout"><strong>⑩ Complete Sale Button</strong> — Large green button</div>
+</div>
+
+<h3>5.6 Receipt Modal</h3>
+<div class="scr">
+<div class="callout"><strong>① Green Header</strong> — Checkmark icon, "Sale Completed!", sale number</div>
+<div class="callout"><strong>② Items List</strong> — Product name, quantity x, line total for each item</div>
+<div class="callout"><strong>③ Totals</strong> — Subtotal, Discount (if any), Tax, Grand Total</div>
+<div class="callout"><strong>④ Payment Info</strong> — Method icon + label, time</div>
+<div class="callout"><strong>⑤ Served By</strong> — "Served by: [Sales Person Name]"</div>
+<div class="callout"><strong>⑥ Auto-Submit</strong> — "Redirecting in 5s..." countdown</div>
+<div class="callout"><strong>⑦ Continue Button</strong> — Click to skip the countdown</div>
+</div>
+
+<h3>5.7 Today's Sales Panel</h3>
+<div class="scr">
+<div class="callout"><strong>① Panel Header</strong> — "Today's Sales (N)" with close button</div>
+<div class="callout"><strong>② Sales Table</strong> — Columns: Time, Sale #, Customer, Sales Person, Total, Paid, Method (icon), Status (colored badge: Paid=green, Partial=orange, Credit=blue)</div>
+<div class="callout"><strong>③ Empty State</strong> — "No sales recorded today yet" with receipt icon</div>
+</div>
+
+<h3>5.8 Sales Performance Page (Admin)</h3>
+<div class="scr">
+<div class="callout"><strong>① Period Buttons</strong> — Today, This Week, This Month, This Year</div>
+<div class="callout"><strong>② Summary Cards</strong> — Total Transactions, Total Revenue, Active Attendants</div>
+<div class="callout"><strong>③ Attendant Rankings Table</strong> — #, Name, Employee #, Transactions, Revenue, Collected, Avg. Sale, Customers. Sorted by revenue (best first).</div>
+<div class="callout"><strong>④ Top Products Table</strong> — #, Product Name, Quantity Sold, Revenue. Shows what's selling most.</div>
+</div>
+
+<h3>5.9 User Management Page (Admin)</h3>
+<div class="scr">
+<div class="callout"><strong>① "Add User" Button</strong> — Green, top-right</div>
+<div class="callout"><strong>② Users Table</strong> — Columns: #, User (avatar + name), Username, Emp. #, Email, Role (red badge=Admin, green=Sales Person), Status (green=Active, red=Inactive), Last Login, Actions</div>
+<div class="callout"><strong>③ Action Icons</strong> — Edit (pencil), Deactivate/Activate (user-slash/user-check)</div>
+</div>
+
+<h3>5.10 Settings Page (Admin)</h3>
+<div class="scr">
+<div class="callout"><strong>① Tab Navigation</strong> — Four tabs: Business Info, System, Backup &amp; Restore, Activity Log</div>
+<div class="callout"><strong>② Business Info Tab</strong> — Form with: Business Name, Logo upload, Address, Phone, Email, Currency (dropdown), Tax Rate, Low Stock Threshold, Receipt Footer. Live receipt preview below.</div>
+<div class="callout"><strong>③ System Tab</strong> — 6 health checks with green checkmarks or red X. System info table.</div>
+<div class="callout"><strong>④ Backup Tab</strong> — "Create Backup" button. Table of backups with: Filename, Size, Date, Created By, Actions (restore, delete).</div>
+<div class="callout"><strong>⑤ Activity Log Tab</strong> — Table with: Time, User, Action (colored badge), Details.</div>
+</div>
+
+<h3>5.11 Profile Page</h3>
+<div class="scr">
+<div class="callout"><strong>① Profile Card (Left)</strong> — Avatar/initials, name, role badge, email, phone, join date, last login</div>
+<div class="callout"><strong>② Account Status</strong> — Active/Inactive status, failed login attempts</div>
+<div class="callout"><strong>③ Edit Form (Right)</strong> — Update name, email, phone. Change password section.</div>
+</div>
+
+<h3>5.12 Notifications Page</h3>
+<div class="scr">
+<div class="callout"><strong>① Notifications List</strong> — Each notification shows: icon, title, message, time ago</div>
+<div class="callout"><strong>② Mark as Read</strong> — Click to mark individual notification as read</div>
+<div class="callout"><strong>③ Mark All Read</strong> — Button to mark all as read at once</div>
+</div>
+</div>
+
+<!-- ============ TROUBLESHOOTING ============ -->
+<div class="ch" id="ch6">
+<h2>6. Troubleshooting</h2>
+
+<table>
+<tr><th>Problem</th><th>Likely Cause</th><th>Solution</th></tr>
+<tr><td>Cannot log in</td><td>Wrong password</td><td>Double-check username and password. Passwords are case-sensitive.</td></tr>
+<tr><td>"Account locked" message</td><td>5 failed login attempts</td><td>Wait 15 minutes and try again, or ask admin to reset your password.</td></tr>
+<tr><td>"Account deactivated" message</td><td>Admin deactivated your account</td><td>Contact your administrator to reactivate.</td></tr>
+<tr><td>Product shows zero stock</td><td>Stock depleted from sales</td><td>Admin needs to add stock via Inventory → Add Stock.</td></tr>
+<tr><td>Cannot process credit sale</td><td>No customer selected</td><td>Select a customer from the dropdown first (required for credit sales).</td></tr>
+<tr><td>Receipt not printing</td><td>Printer not connected or configured</td><td>Check printer connection. Use Ctrl+P in the browser to print.</td></tr>
+<tr><td>Page shows error</td><td>Server issue</td><td>Check that Apache and MySQL are running in XAMPP.</td></tr>
+<tr><td>Session expired</td><td>Browser session timed out</td><td>Log in again. Sessions expire after extended inactivity.</td></tr>
+<tr><td>Backup fails</td><td>mysqldump not in PATH</td><td>Ensure MySQL bin directory is in system PATH, or use phpMyAdmin to export.</td></tr>
+<tr><td>Charts not showing</td><td>JavaScript disabled or loading error</td><td>Enable JavaScript in your browser. Check browser console for errors.</td></tr>
+</table>
+
+<div class="tip">If you encounter a persistent error, check the Apache error log at <code>C:\xampp\apache\logs\error.log</code></div>
+</div>
+
+<!-- ============ FAQ ============ -->
+<div class="ch" id="ch7">
+<h2>7. Frequently Asked Questions</h2>
+
+<h4>Q: How do I change my password?</h4>
+<p>A: Click your name at the bottom of the sidebar → Profile → scroll to "Change Password" → enter new password → click "Save Changes".</p>
+
+<h4>Q: How do I add a new product?</h4>
+<p>A: Admin only. Click "Products" → "Add Product" → fill in name, category, prices, stock → click "Save Product".</p>
+
+<h4>Q: How do I process a credit sale?</h4>
+<p>A: On the POS page, select a customer from the dropdown (required), click "Credit" as payment method, add items, click "Complete Sale". The customer's outstanding balance increases.</p>
+
+<h4>Q: How do I record an expense?</h4>
+<p>A: Admin only. Click "Expenses" → "Add Expense" → enter details → click "Save Expense".</p>
+
+<h4>Q: How do I check who made a sale?</h4>
+<p>A: On the Sales History page, look at the "Attendant" column. On the POS Today's Sales panel, look at the "Sales Person" column.</p>
+
+<h4>Q: How do I backup the database?</h4>
+<p>A: Admin only. Go to Settings → Backup &amp; Restore tab → click "Create Backup". Download the file for safekeeping.</p>
+
+<h4>Q: How do I add a new sales person?</h4>
+<p>A: Admin only. Go to Users → "Add User" → fill in details → select "Sales Person" role → click "Create User". They can log in immediately.</p>
+
+<h4>Q: How do I check sales performance?</h4>
+<p>A: Admin only. Click "Sales Performance" in the sidebar → choose period (Today/Week/Month/Year) → see attendant rankings and top products.</p>
+
+<h4>Q: Can a sales person see financial reports?</h4>
+<p>A: No. Sales Persons can only access: POS, Sales History, Products (view), Categories, Customers, Inventory (view), and their Profile.</p>
+
+<h4>Q: How do I enable dark mode?</h4>
+<p>A: Click the moon/sun icon in the top header bar. Your preference is saved automatically.</p>
+
+<h4>Q: What happens after I complete a sale?</h4>
+<p>A: The receipt is displayed, then the system automatically returns to the POS page. You stay logged in and the cart is cleared — ready for the next customer.</p>
+
+<h4>Q: How do I reprint a receipt?</h4>
+<p>A: Go to Sales History → click the print icon on the sale row. Or go to My Sales History → click the print icon.</p>
+
+<h4>Q: Can I edit a completed sale?</h4>
+<p>A: No. Completed sales cannot be edited or deleted to ensure data integrity and prevent fraud.</p>
+
+<h4>Q: What if I make a mistake in a sale?</h4>
+<p>A: Process a new sale to correct it, or if the customer returns items, record it as a stock adjustment and create a new expense for the refund.</p>
+</div>
+
+<!-- ============ BEST PRACTICES ============ -->
+<div class="ch" id="ch8">
+<h2>8. Best Practices</h2>
+
+<h3>8.1 Daily Backup</h3>
+<div class="tip">Create a database backup at the end of each business day. Go to Settings → Backup &amp; Restore → Create Backup. Store backups in a safe location.</div>
+
+<h3>8.2 Password Security</h3>
+<ul>
+<li>Use strong passwords (at least 8 characters, mix of letters and numbers)</li>
+<li>Never share your password</li>
+<li>Change your password monthly</li>
+<li>Always log out when leaving the computer</li>
+</ul>
+
+<h3>8.3 Inventory Management</h3>
+<ul>
+<li>Always set accurate buying prices — this determines profit margins shown on the POS</li>
+<li>Check Stock Alerts daily to avoid running out of popular products</li>
+<li>Add stock immediately when receiving goods from suppliers</li>
+<li>Use the minimum stock threshold to get automatic warnings</li>
+</ul>
+
+<h3>8.4 Recording Sales</h3>
+<ul>
+<li>Always select the correct payment method</li>
+<li>For credit sales, always select a customer first</li>
+<li>Verify the total before clicking "Complete Sale"</li>
+<li>Use the Today's Sales panel to verify your daily totals</li>
+</ul>
+
+<h3>8.5 End-of-Day Procedure</h3>
+<div class="step"><ol>
+<li>Check Today's Sales panel on the POS to verify total matches your cash register</li>
+<li>Review any credit sales made today</li>
+<li>Create a database backup (Settings → Backup)</li>
+<li>Log out of the system</li>
+</ol></div>
+
+<h3>8.6 Monthly Financial Review</h3>
+<div class="step"><ol>
+<li>Review Profit &amp; Loss report (Finance → Profit &amp; Loss)</li>
+<li>Check Debtors report for overdue payments</li>
+<li>Follow up with customers who owe money</li>
+<li>Review Sales Performance to identify top performers</li>
+<li>Check Inventory Report for slow-moving products</li>
+</ol></div>
+
+<hr style="margin:40px 0;border-color:var(--brd);">
+<div style="text-align:center;padding:30px 0;">
+<p style="font-size:1.1rem;color:var(--p);font-weight:600;">Thank you for using LOMAM-MOT AIFMS</p>
+<p style="color:var(--tl);">For support, contact your system administrator.</p>
+<p style="color:var(--tl);font-size:.85rem;margin-top:20px;">Version 1.0.0 &mdash; LOMAM-MOT General Enterprises &copy; July 2026</p>
+</div>
+</div>
+
+<div class="footer no-print">
+<p>LOMAM-MOT AIFMS User Manual &mdash; Print as PDF: Press <strong>Ctrl+P</strong> → Select "Save as PDF"</p>
+</div>
+
+</body>
+</html>

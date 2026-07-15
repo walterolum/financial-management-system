@@ -1,0 +1,31 @@
+# Dependencies
+/vendor/
+
+# Storage & backups (user data)
+/storage/backups/*
+!/storage/backups/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# SQL backup files
+backups/*.sql
+public/backups/*.sql
+
+# Environment / secrets
+.env
+.env.*
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temp files
+*.tmp
+*.bak
