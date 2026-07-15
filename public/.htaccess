@@ -1,5 +1,5 @@
 RewriteEngine On
-RewriteBase /Agro/public/
+RewriteBase /public/
 
 # Handle requests that don't match existing files or directories
 RewriteCond %{REQUEST_FILENAME} !-f

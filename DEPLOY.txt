@@ -1,0 +1,97 @@
+# AIFMS Deployment Guide (InfinityFree)
+
+## Quick Start
+
+### 1. Sign up
+Go to https://infinityfree.com and create a free account.
+
+### 2. Create hosting
+- Click "Create Account"
+- Choose a subdomain (e.g., `lomam-mot`)
+- Note your domain (e.g., `https://lomam-mot.epizy.com`)
+
+### 3. Create database
+- Go to cPanel → MySQL Databases
+- Create a new database (note the full name, e.g., `epiz_12345678_aifms`)
+- Create a MySQL user (note the full name)
+- Add user to database with ALL PRIVILEGES
+- Write down: database name, username, password
+
+### 4. Upload files
+- Go to cPanel → File Manager → `htdocs/`
+- Upload ALL project files (keep folder structure)
+- Your `htdocs/` should look like:
+```
+htdocs/
+  app/
+  config/
+  database/
+  docs/
+  helpers/
+  migrations/
+  public/
+  storage/
+  install.php
+  deploy.php
+```
+
+### 5. Configure
+- Visit `https://yourdomain.com/deploy.php`
+- Fill in your database credentials and URL
+- Click "Save Configuration"
+
+### 6. Install
+- Visit `https://yourdomain.com/install.php`
+- Follow the installer steps
+- Creates all tables and admin user
+
+### 7. Login
+- Visit `https://yourdomain.com/public/`
+- Login: `admin` / `admin123`
+- **Change password immediately!**
+- Go to Settings → update business info
+
+### 8. Clean up
+- **DELETE** `deploy.php` from the server
+- **DELETE** `install.php` from the server
+
+---
+
+## Important URLs
+| Page | URL |
+|------|-----|
+| Login | `https://yourdomain.com/public/` |
+| POS | `https://yourdomain.com/public/sales/create` |
+| Dashboard | `https://yourdomain.com/public/dashboard` |
+| Settings | `https://yourdomain.com/public/settings` |
+
+---
+
+## Folder Permissions
+Set these via cPanel File Manager (right-click → Permissions):
+- `storage/` → 755
+- `storage/backups/` → 755
+- `storage/logs/` → 755
+- `public/uploads/` → 755
+
+---
+
+## Troubleshooting
+
+**500 Error?**
+- Check `config/database.php` credentials are correct
+- Set `storage/` permissions to 755
+
+**Styles not loading?**
+- Make sure you visit `https://yourdomain.com/public/` (with `/public/`)
+
+**Database error?**
+- Re-run `install.php`
+- Check database name/username in cPanel
+
+**Blank page?**
+- InfinityFree may have PHP errors hidden. Add to top of `public/index.php`:
+```php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+```
